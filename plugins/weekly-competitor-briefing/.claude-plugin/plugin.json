@@ -1,0 +1,9 @@
+{
+  "name": "weekly-competitor-briefing",
+  "version": "1.1.0",
+  "description": "A quick-to-scan weekly roundup of what competitors announced and what it means for your business, written to pass along as is.",
+  "author": {
+    "name": "Ted Wasserman"
+  },
+  "license": "MIT"
+}

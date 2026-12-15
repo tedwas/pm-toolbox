@@ -1,0 +1,9 @@
+{
+  "name": "rca-review",
+  "version": "3.0.0",
+  "description": "Gives feedback on a postmortem or RCA draft, flagging the ways postmortems commonly go wrong, with a verdict on whether it is ready to share.",
+  "author": {
+    "name": "Ted Wasserman"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "meeting-workflow",
+  "version": "1.0.0",
+  "description": "Prepares you for meetings and turns notes into follow-ups, team recaps and action items.",
+  "author": {
+    "name": "Ted Wasserman"
+  },
+  "license": "MIT"
+}

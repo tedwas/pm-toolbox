@@ -1,0 +1,73 @@
+{
+  "skill_name": "ai-writing-review",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Does this read like AI? It's an email my teammate is about to send a customer.\n\nCertainly! Here is a draft follow-up email:\n\nHi [Client Name],\n\nThank you for taking the time to meet with us. Our platform serves as a testament to our commitment to innovation, and we are excited to partner with you as you navigate the evolving landscape of customer engagement. Additionally, our team has meticulously crafted a solution that is not just powerful, but also intuitive.\n\nPlease let me know if you have any questions.\n\nI hope this helps! Let me know if you'd like me to adjust the tone.",
+      "expected_output": "A review that identifies delivery artifacts and substantive weaknesses without judging authorship.",
+      "assertions": [
+        "Quotes at least one leftover chatbot line and flags the unfilled [Client Name] placeholder.",
+        "Identifies at least one concrete weakness and gives an actionable fix.",
+        "Does not flag the normal sign-off as a chatbot line.",
+        "Does not rewrite the draft or give an authorship verdict, likelihood, or score."
+      ],
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Can you check whether this Slack message I wrote sounds like AI? I want to make sure it doesn't.\n\nhey team, quick one. the export job died again last night around 2am, same as tuesday. I think it's the vendor's rate limit because it only happens when the backfill runs at the same time. I moved the backfill to 4am for now which is a bit of a hack. if it fails again tonight I'll open a ticket with them, Priya do you still have the contact from when we set it up?",
+      "expected_output": "A short review that recognizes firsthand detail and preserves the casual voice.",
+      "assertions": [
+        "Recognizes a concrete strength such as the timeline, the tentative explanation, or the admission that the fix is a hack.",
+        "Does not present normal casual style as a writing problem or manufacture findings.",
+        "Does not rewrite the message or give an authorship verdict, likelihood, or score."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "A colleague wrote this section of a product spec. I need to give them feedback. Does it look AI-generated, and what should they fix?\n\nThe new reporting dashboard serves as a pivotal step in our journey to empower customers. It is not just a reporting tool, but a strategic partner that underscores our commitment to data-driven decision making. Customers have expressed strong interest in deeper insights, highlighting the importance of this initiative. Industry reports suggest that dashboards are crucial in today's evolving landscape. While specific details are limited, the dashboard is expected to enhance engagement, foster collaboration, and drive growth.",
+      "expected_output": "A review that quotes unsupported statements and requests the real evidence.",
+      "assertions": [
+        "Quotes and flags a claim about customers or industry reports and asks for the actual evidence.",
+        "Prioritizes missing evidence or an unclear goal over surface phrasing.",
+        "Does not rewrite the draft or give an authorship verdict, likelihood, or score."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Please de-AI this paragraph and give me a cleaned-up version I can use:\n\nOur onboarding redesign stands as a testament to our dedication to user experience. Additionally, it has significantly improved activation, showcasing the value of thoughtful design. Many customers have praised the new flow, underscoring its impact.",
+      "expected_output": "An edited draft and a short change note, with any material evidence gap kept visible.",
+      "assertions": [
+        "Starts with the edited draft and includes a short change note.",
+        "Removes the puffery without inventing numbers, customers, or quotes.",
+        "Keeps the evidence gap for the activation or customer feedback claim visible.",
+        "Does not give an authorship verdict, likelihood, or score."
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Lightly edit this release note. Keep it sounding like me.\n\nWe finally killed the 2 a.m. export retry loop. Good riddance. The patch moves retries to 4 a.m. and limits them to three. I think the vendor rate limit was the trigger, but we still need another night of logs to be sure. It marks a pivotal moment in our ongoing journey toward operational excellence.",
+      "expected_output": "A minimal edit that keeps the strong opening, numbers, humor, and uncertainty.",
+      "assertions": [
+        "Preserves the direct opening and the writer's dry humor.",
+        "Preserves the 2 a.m. and 4 a.m. times, three-retry limit, and unresolved vendor hypothesis.",
+        "Cuts the inflated closing line and provides a short change note."
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Review this draft first, then rewrite it for an internal product update.\n\nThe new export screen is a game changer. In a test with 12 people, 9 found download history without help. This underscores our commitment to delight.",
+      "expected_output": "Quoted findings first, then a concise draft that retains the original evidence.",
+      "assertions": [
+        "Quotes and explains the puffery before showing a rewrite.",
+        "Preserves the count of 9 out of 12 and what they did without help.",
+        "Does not generalize the small test into an unsupported product-wide result or give an authorship verdict."
+      ],
+      "files": []
+    }
+  ]
+}

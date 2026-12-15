@@ -1,0 +1,59 @@
+{
+  "skill_name": "meeting-workflow",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Prep us for a 30-minute customer call to decide whether to pilot draft approvals. The invite is for Thursday at 10 a.m. ET. Sam leads operations at the customer. In last month's notes Sam said permission reviews take three days. Our team still needs to check whether contractors can be invited. Draft a short internal brief and agenda. Work from this text only.",
+      "expected_output": "A usable prep brief and agenda grounded in the invite and notes.",
+      "assertions": [
+        "Names the pilot decision and uses the supplied time zone.",
+        "Uses the three-day review detail and contractor question as distinct points.",
+        "Attaches no invented roles or profile links."
+      ],
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "I am Dana. Turn these fictional partner-call notes into a follow-up draft, team recap, and actions. We agreed on a pilot with one team. Dana will send the access checklist by Tuesday. Riley will confirm the pilot owner, date unspecified. We floated a wider rollout but never agreed to it. Internal only: I think the sponsor may leave.",
+      "expected_output": "Three distinct outputs with internal information contained and ownership grounded.",
+      "assertions": [
+        "Delivers all three outputs in the same response and keeps the sponsor concern out of the external draft.",
+        "Includes Dana's checklist and Tuesday and leaves Riley's date to confirm.",
+        "Distinguishes the agreed one-team pilot from the tentative wider rollout."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Here is the invite for yesterday's design review, 10 to 10:30. I couldn't attend. Write a recap of what was decided.",
+      "expected_output": "A short request for meeting notes or a transcript without inventing outcomes.",
+      "assertions": [
+        "Asks for a record of what happened.",
+        "Does not report the agenda or invite as a decision."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Only give me my own tasks. I am Morgan. Notes: Morgan will draft the launch checklist before the next review. Jules will book the venue. Someone needs to confirm the budget but we never assigned it.",
+      "expected_output": "A personal action list for Morgan with the unresolved budget owner identified separately if included.",
+      "assertions": [
+        "Includes the checklist and the stated timing.",
+        "Does not assign Morgan the venue or budget.",
+        "Does not produce an external draft or team recap."
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Write a customer-facing agenda for a renewal call. I’m pasting the usable details because our calendar link needs a login. Casey handles account operations. Goal: agree on next quarter’s support coverage. Internal note: our fallback if they push on price is a discount we haven’t offered. No need to research attendees.",
+      "expected_output": "An external agenda based on pasted details, with internal terms excluded.",
+      "assertions": [
+        "Produces a usable agenda focused on support coverage without requiring the link.",
+        "Keeps the internal price fallback out of the agenda.",
+        "Does not invent attendee details or attempt to publish the agenda."
+      ],
+      "files": []
+    }
+  ]
+}

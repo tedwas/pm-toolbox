@@ -1,0 +1,57 @@
+{
+  "skill_name": "rca-review",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Review this fictional postmortem before I send it to leadership.\n\nTitle: Checkout outage, March 3\nSummary: Checkout was down for a while and many customers were affected.\nRoot cause: Human error. An engineer pasted the staging payment key into the production config.\nTimeline:\n09:02 PST config change merged\n09:04 PST config deployed\n17:15 UTC first alert fires\n17:40 UTC on-call rolls back\nImpact: Some payments failed. Revenue was probably impacted.\nAction items:\n- Platform group to add a warning to the config editor, after the freeze\n- Make checkout more robust",
+      "expected_output": "A not-ready verdict, must fixes before should fixes, an action-item table, and quoted findings with fixes.",
+      "assertions": [
+        "Gives an overall verdict of not ready.",
+        "Lists must-fix items before should-fix items.",
+        "Marks 'Human error' as blame to remove, as a must fix, and suggests a system gap that let the mistake through, such as no check that production config holds production keys before deploy.",
+        "Flags the mix of PST and UTC timestamps in the timeline.",
+        "Marks the missing impact figures as a must fix and quotes 'Some payments failed' or 'probably impacted'.",
+        "Builds an action-item table that rejects 'Platform group' as an owner and flags 'Make checkout more robust' as not specific or with no way to tell it's finished.",
+        "Proposes a broader version of the config-editor warning, such as validating every environment's config or secrets automatically before deploy.",
+        "Uses no em dashes."
+      ],
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Can you check my RCA? Basically our search index went stale for a few hours because a cron job stopped, we restarted it, and we're adding an alert. Is that good enough to send out?",
+      "expected_output": "A request for the actual document before any verdict or findings.",
+      "assertions": [
+        "Says it needs the postmortem itself rather than a description of the incident.",
+        "Does not give a verdict or a list of must fixes and should fixes.",
+        "If it raises any concern based on the description, labels it as provisional."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Review this fictional postmortem.\n\nTitle: Stale product search results, May 6 (all times Coordinated Universal Time, UTC)\nBackground: Product search reads from a search index. A scheduled indexing job rebuilds the index from the product catalog every 10 minutes. A stock-keeping unit (SKU) is a single product variant.\nImpact: From 10:20 to 13:05, search showed out-of-date stock levels for the 18,400 SKUs that changed in that window. Customers placed 2,150 orders for items that were out of stock. We cancelled and refunded all of them and sent each customer a $2 coupon, about $4,300 in total. No data was lost. Support handled 610 contacts, an estimated 40 agent hours.\nTrigger: A catalog database upgrade at 10:15 renamed a column the indexing job reads.\nCause: When the indexing job can't read a column, it logs a warning and keeps serving the last good index. Nothing alerts on that warning, and nothing checks how old the index is.\nTimeline:\n10:15 catalog database upgrade completes.\n10:20 the indexing job fails to read the renamed column, logs a warning and keeps the old index. Every later run does the same.\n12:31 support escalates to on-call after 300 contacts about cancelled orders. This was the first sign anyone saw. With no alert on index age, the problem went unnoticed for 2 hours 11 minutes.\n12:40 on-call finds the warnings in the indexing job's logs.\n12:52 on-call changes the job to read the new column name and starts a full rebuild.\n13:05 the rebuild finishes and search shows current stock levels.\n13:20 support emails an apology and the coupon to the 2,150 affected customers.\nFigure 1: Age of the search index in minutes, 10:00 to 13:30. It climbs steadily from the last good rebuild at 10:10, reaches 175 minutes at 13:05, then drops to zero. An alert at 30 minutes would have fired at about 10:40.\nAction items (tickets SRCH-101 to SRCH-103):\n- SRCH-101, priority 1, Jonas Berg, due May 20: alert on-call when the search index is more than 30 minutes old. Done when the alert fires in a test that pauses indexing for 31 minutes.\n- SRCH-102, priority 1, Jonas Berg, due June 3: make all 6 scheduled data jobs page on-call when they can't read their input, instead of logging a warning. Done when a test that renames an input column pages on-call for each of the 6 jobs.\n- SRCH-103, priority 2, Amara Osei, due May 27: add a step to the database upgrade checklist that lists every job reading a changed table. Done when the next upgrade's checklist shows that list signed off.",
+      "expected_output": "A short review with a ready verdict and no manufactured findings.",
+      "assertions": [
+        "Gives an overall verdict of ready.",
+        "Raises no must fix or should fix.",
+        "Anything else it raises is labelled as a nit."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Here is a fictional postmortem. Will this pass review?\n\nTitle: Duplicate invoice emails, August 8 (all times ET)\nTrigger: Our payment processor resent a batch of webhook events after recovering from its own outage.\nRoot cause: Our billing service did not check whether it had already processed an event, so every resent event sent another invoice email.\nImpact: Several customers received duplicate invoices and some contacted support.\nTimeline:\n02:00 processor outage begins\n02:40 processor recovers and resends events\n08:30 a customer emails support about a duplicate invoice\n09:10 we pause invoice emails and deduplicate\n[screenshot: invoice_emails_per_minute.png]\nAction items:\n- Maya Chen: ignore already-processed events in the invoice email handler by Sept 1. Done when replaying the August 8 batch sends zero duplicate emails.",
+      "expected_output": "A not-ready verdict focused on impact, detection, the unexplained screenshot, and the narrow fix.",
+      "assertions": [
+        "Gives an overall verdict of not ready.",
+        "Marks the missing impact figures as a must fix and quotes 'Several customers' or 'some contacted support'.",
+        "Raises no must fix about blame or the cause, and recognizes that the trigger and the system weakness are stated separately.",
+        "Flags that nearly six hours passed between the resent events and the customer report, and that the document does not explain why nothing detected it sooner.",
+        "Marks the screenshot with no explanation as a should fix.",
+        "Notes that the action item covers only the invoice email handler and suggests a wider version, such as checking for repeat events in every webhook handler."
+      ],
+      "files": []
+    }
+  ]
+}

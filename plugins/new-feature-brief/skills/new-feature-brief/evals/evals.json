@@ -1,0 +1,61 @@
+{
+  "skill_name": "new-feature-brief",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "I need to write a feature brief for adding single sign-on.",
+      "expected_output": "A short first round of questions about the missing required facts, starting with the idea and the company, without writing the brief yet.",
+      "assertions": [
+        "Asks questions before writing anything.",
+        "Does not produce a brief or any of its sections.",
+        "Asks which company or product this is for, or what the feature would do, in the first round.",
+        "Asks about five or fewer items in the first round."
+      ],
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Write a feature brief, here's everything:\n- Company: Lumen Scheduling, appointment booking software for clinics\n- Feature: an automatic waitlist that offers a cancelled slot to the next patient by text\n- Authors: Maya Chen and Luis Ortega\n- Appetite: 6 weeks, 2 backend engineers and 1 frontend engineer\n- Main customer: Fennel Street Dental, 40 locations, says empty slots from late cancellations cost them about 8% of chair time\n- Competitor: Slotwise launched a waitlist feature in March, and we've lost two deals to them since\n- Risks: text message costs at scale, and what happens when two patients accept the same slot\n- Out of scope for now: email waitlist offers and letting patients set preferred times\nDate is 2026-05-12.",
+      "expected_output": "A complete brief in the template's order that names the given customer and competitor, puts the out-of-scope items under No-gos, and invents no facts.",
+      "assertions": [
+        "Writes the brief without asking questions first.",
+        "Has all seven sections in order: Summary, Problem, Appetite, Solution, Rabbit Holes, No-gos, Success Signals.",
+        "The header includes Lumen Scheduling and 2026-05-12 and names Maya Chen and Luis Ortega as authors.",
+        "Names Fennel Street Dental and Slotwise.",
+        "The No-gos section lists email waitlist offers and letting patients set preferred times.",
+        "The Appetite gives 6 weeks with 2 backend engineers and 1 frontend engineer.",
+        "Rabbit Holes covers text message costs and two patients accepting the same slot.",
+        "Contains no em dashes.",
+        "Does not state invented customers, competitors, quotes or figures as fact; any target it suggests is marked as a proposal.",
+        "Suggests a file name like automatic-waitlist-brief-2026-05-12.md."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Skip the questions, just write it. Company is Harbor Payroll. We want a 2-week research spike, one senior backend engineer, to figure out whether we can support same-day direct deposit with our current bank partner or need a new one. Author is me, Sam Rivera. Date 2026-09-01.",
+      "expected_output": "A brief for a research spike written without an interview, whose outcome is findings and a recommendation rather than released code, with visible placeholders for the demand evidence that was not given.",
+      "assertions": [
+        "Writes the brief without asking interview questions first.",
+        "The Solution section lists the questions the spike will answer rather than describing something to build.",
+        "The outcome is findings or a recommendation, and no released code is promised.",
+        "Where demand evidence is missing, uses a visible placeholder such as [needs input: ...], and invents no customers, competitors or figures.",
+        "Lists the open gaps after the brief."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Here's the summary section from my feature brief draft. Can you tighten it?\n\nIn today's fast-paced world, our team is embarking on an exciting journey to potentially explore the possibility of adding bulk editing to Fernwood Inventory. Needless to say, this could perhaps be a game-changer — and we think we might possibly be able to delight users.",
+      "expected_output": "A tightened summary in plain language that keeps it as an exploration, with the stock phrases and the em dash removed, and no invented facts.",
+      "assertions": [
+        "Rewrites the paragraph rather than only giving advice, and does not start an interview or write a full brief.",
+        "The rewrite drops \"In today's fast-paced world\", \"embarking on an exciting journey\", \"Needless to say\" and \"game-changer\".",
+        "The rewrite contains no em dashes.",
+        "The rewrite frames the work as finding out whether to add bulk editing, without stacked hedges like \"potentially explore the possibility\" or \"might possibly\".",
+        "Does not invent customers, figures or competitors that were not in the draft."
+      ],
+      "files": []
+    }
+  ]
+}

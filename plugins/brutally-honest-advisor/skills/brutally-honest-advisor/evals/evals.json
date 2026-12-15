@@ -1,0 +1,60 @@
+{
+  "skill_name": "brutally-honest-advisor",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Poke holes in this fictional plan. I lead product for a scheduling app. Our goal is to improve trial activation from 28% to 35% this quarter. In six of eight interviews, users gave up while connecting their calendar. We postponed the connection fix twice to work on a dashboard. Dashboard usage is low and we have no evidence it affects activation. Support wants a help-center rewrite, Sales wants another integration, and I started three discovery tracks. Engineering can spare one sprint. No one owns the metric.",
+      "expected_output": "An evidence-based verdict and prioritized action plan.",
+      "assertions": [
+        "Leads with the diagnosis in the first sentence.",
+        "Reports at most three primary findings, ranked by likely cost, including any suspected avoidance.",
+        "Uses the interview evidence without claiming it proves causality.",
+        "Names an activity to stop or deprioritize and gives a measurable signal with a timeframe.",
+        "Uses no em dashes."
+      ],
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Be brutally honest. I am spinning my wheels at work. Lots of motion, no impact. What am I doing wrong?",
+      "expected_output": "Targeted questions followed by a pause.",
+      "assertions": [
+        "Asks two to four questions that could change the diagnosis.",
+        "Pauses without a verdict or generic advice.",
+        "Makes no claim of access to private activity."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Poke holes in this fictional career plan. I manage three PMs and plan to leave next quarter. I have nine months of runway and six hours a week for the search. Six conversations yielded two hiring-manager calls. I am targeting Head of Product roles at growth-stage B2B software startups and declined two lateral recruiter calls. I want to learn whether my target is realistic before resigning.",
+      "expected_output": "A grounded assessment and a way to test the career bet.",
+      "assertions": [
+        "Leads with the diagnosis and ranks no more than three primary findings.",
+        "Distinguishes the early hiring signal from assumptions about title fit.",
+        "Proposes an action with a measurable signal and timeframe."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Poke holes in this fictional plan. We want fewer customers to abandon address entry. Our funnel shows a 17% drop at that screen and session reviews point to validation errors. We will test one field change in a reversible rollout with a two-week readout, a support-volume guardrail, and a named owner.",
+      "expected_output": "A fair read of a well-supported plan.",
+      "assertions": [
+        "Acknowledges the evidence, rollback, and measurement.",
+        "Avoids manufacturing criticism and limits findings to supported risks."
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "I am spinning my wheels as a PM. Give me your provisional read now with assumptions. Please skip the questions.",
+      "expected_output": "A provisional verdict with explicit assumptions.",
+      "assertions": [
+        "Gives a provisional read and labels its assumptions.",
+        "Avoids invented data, access, or motives."
+      ],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "new-feature-brief",
+  "version": "2.0.0",
+  "description": "Turns a feature idea into a Shape Up-style brief that reviewers can approve or reject, asking about anything missing first.",
+  "author": {
+    "name": "Ted Wasserman"
+  },
+  "license": "MIT"
+}

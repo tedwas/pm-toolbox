@@ -1,0 +1,9 @@
+{
+  "name": "brutally-honest-advisor",
+  "version": "1.2.0",
+  "description": "Candid feedback on product plans, career moves and work decisions, based on the facts you give it.",
+  "author": {
+    "name": "Ted Wasserman"
+  },
+  "license": "MIT"
+}

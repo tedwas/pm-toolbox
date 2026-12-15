@@ -1,0 +1,41 @@
+{
+  "name": "pm-toolbox",
+  "owner": {
+    "name": "Ted Wasserman"
+  },
+  "metadata": {
+    "description": "Reusable AI skills for product managers: strategic critique, postmortem review, weekly competitor briefings, AI writing checks, new feature briefs, and meeting workflows."
+  },
+  "plugins": [
+    {
+      "name": "brutally-honest-advisor",
+      "source": "./plugins/brutally-honest-advisor",
+      "description": "Candid feedback on product plans, career moves and work decisions, based on the facts you give it."
+    },
+    {
+      "name": "rca-review",
+      "source": "./plugins/rca-review",
+      "description": "Gives feedback on a postmortem or RCA draft, flagging the ways postmortems commonly go wrong, with a verdict on whether it is ready to share."
+    },
+    {
+      "name": "weekly-competitor-briefing",
+      "source": "./plugins/weekly-competitor-briefing",
+      "description": "A quick-to-scan weekly roundup of what competitors announced and what it means for your business, written to pass along as is."
+    },
+    {
+      "name": "ai-writing-review",
+      "source": "./plugins/ai-writing-review",
+      "description": "Points out vague claims and stock phrasing in a draft, or edits it on request without losing the writer's voice."
+    },
+    {
+      "name": "new-feature-brief",
+      "source": "./plugins/new-feature-brief",
+      "description": "Turns a feature idea into a Shape Up-style brief that reviewers can approve or reject, asking about anything missing first."
+    },
+    {
+      "name": "meeting-workflow",
+      "source": "./plugins/meeting-workflow",
+      "description": "Prepares you for meetings and turns notes into follow-ups, team recaps and action items."
+    }
+  ]
+}
